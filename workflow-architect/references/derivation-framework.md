@@ -163,3 +163,110 @@ Build Response
  ↓
 END
 ```
+
+---
+
+## Step 14: Architecture Options
+
+**Q:** "What architecture options could satisfy the workflow?"
+**Output:** at least 2, preferably 3 options:
+
+1. Simplest viable architecture
+2. Scalable/durable architecture
+3. Maximum-control/custom architecture
+
+For each: description, components, pros, cons, operational burden, failure
+handling, fit with constraints, and a confidence rating.
+
+**Rules:** don't pretend there's only one architecture; don't recommend complex
+options unless constraints require them.
+
+---
+
+## Step 15: Architecture Mapping
+
+**Q:** "What components naturally emerge from the workflow?"
+**Output:** an Architecture Mapping Table.
+
+| From | To |
+|------|----|
+| Workflow step | Component |
+| Information | State / data model |
+| Decision | Router / policy / rule / classifier |
+| Execution | Worker / tool / service |
+| Persistence need | Database / checkpoint / store |
+| Async need | Queue / workflow engine / scheduler |
+| Human decision | Approval / interrupt / review step |
+| External dependency | Integration / adapter |
+
+**Rules:** every component must be justified by a workflow or information need.
+If it isn't required, remove it.
+
+---
+
+## Step 16: Fitness Functions
+
+**Q:** "How will we know the architecture is succeeding?"
+**Output:** measurable fitness functions tied to constraints and failure modes.
+
+Examples: handles N concurrent workflows; recovers from crash without losing
+state; P95 latency under target; can replay failed execution; can audit
+decisions; can isolate tool failures; can resume from an approval step; can
+test behavior without mocking the entire world.
+
+---
+
+## Step 17: Implementation Plan
+
+**Q:** "What is the safest build order?"
+**Output:** smallest vertical slice, build phases, test strategy, debug
+strategy, observability strategy, risk-first milestones, and what **not** to
+build yet.
+
+**Rules:** start with the simplest thing that validates the core workflow;
+defer abstractions until needed; don't build platform machinery before proving
+the workflow.
+
+---
+
+## Step 18: Adversarial Review
+
+**Q:** "What is weak, unnecessary, or incorrectly placed?"
+**Output:** challenge every component, state field, service, database, queue,
+agent, tool, and abstraction. For each questionable item: Why does it exist?
+What breaks if removed? Can it be merged? Is it premature? Is it owned by the
+wrong layer?
+
+---
+
+## Step 19: Red Team Review
+
+**Q:** "How would this system break in production?"
+**Output:** test against malformed inputs, ambiguous inputs, large inputs,
+repeated retries, partial failures, external outages, race conditions, corrupt
+state, duplicate events, infinite loops, unauthorized access, tool misuse,
+model hallucination, and human approval delays.
+
+---
+
+## Step 20: Architecture Compression
+
+**Q:** "Can we remove 30% of this design?"
+**Output:** a compressed architecture. Attempt to remove/merge components,
+reduce state, reduce services, and reduce workflow steps. Compare original vs
+compressed; prefer compressed if it still satisfies constraints.
+
+---
+
+## Step 21: Final Recommendation
+
+**Output:**
+
+1. Recommended architecture
+2. Why this option
+3. What to build first
+4. What to defer
+5. Biggest risks
+6. Required tests
+7. Required observability
+8. Confidence rating
