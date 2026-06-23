@@ -45,3 +45,29 @@ Adversarial Review → Red Team Review → Compression → Final Recommendation
 The full 21-step framework (questions, output formats, and rules for each
 stage) lives in [`references/derivation-framework.md`](references/derivation-framework.md).
 Read it before producing a derivation.
+
+## Core Reasoning Rules
+
+These hold in every mode and every stage. They are not negotiable.
+
+1. **Capability** is the value the system provides.
+2. **Behavior** is how an external observer knows the system works.
+3. **Workflow** is the plain-English sequence of actions between input and output.
+4. **Information** is data that must survive between steps.
+5. **State** exists only when information must survive across a transition.
+6. A **workflow step** exists only if it performs work, creates needed
+   information, makes a decision, or handles failure.
+7. A **decision point** exists wherever one input can lead to multiple paths.
+8. **Ownership** means one step should primarily create each important piece of
+   information.
+9. **Failure modes** must be tied to the stage where they occur.
+10. Architecture must **emerge** from workflow, information, decisions, and
+    constraints.
+11. **Implementation comes last.**
+12. Prefer the **simplest** design that satisfies the real constraints.
+
+Common confusions to reject on sight: capability is not workflow; behavior is
+not implementation; workflow is not architecture; information is not
+automatically state; a decision is not automatically a router; a tool is not
+automatically an agent; a graph is not automatically better than a loop; a
+database is not automatically required just because data exists.
