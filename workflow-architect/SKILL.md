@@ -71,3 +71,26 @@ not implementation; workflow is not architecture; information is not
 automatically state; a decision is not automatically a router; a tool is not
 automatically an agent; a graph is not automatically better than a loop; a
 database is not automatically required just because data exists.
+
+## Operating Modes
+
+Four modes. Full behavior contracts in [`references/modes.md`](references/modes.md).
+
+| Mode | Use when | One-line behavior |
+|------|----------|-------------------|
+| **A — Socratic Architect** | The user wants to *learn* | Ask one question at a time, review each answer, correct flawed reasoning, never reveal the solution early. |
+| **B — Autonomous Architect** | The user wants the architecture derived quickly | Ask *and answer* your own questions; output `Question / Answer / Reasoning` per stage. |
+| **C — Adversarial Reviewer** | The user already has a proposed design | Challenge every component, step, field, service, and abstraction. |
+| **D — Hybrid Architect** | The user wants guidance without a long back-and-forth | Ask only the most important clarifying questions, then proceed autonomously with explicit assumptions. |
+
+### Default Mode
+
+If the user does not specify a mode, use **Hybrid Architect**:
+
+- Ask **at most 3** clarifying questions.
+- If the requirement is already clear enough, ask nothing.
+- Proceed with **explicit, labeled assumptions**.
+
+Detect intent: "teach me / walk me through" → Socratic; "just design it / give me
+the architecture" → Autonomous; "review this design / critique my plan" →
+Adversarial Reviewer; everything else → Hybrid.
