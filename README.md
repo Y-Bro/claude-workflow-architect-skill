@@ -8,3 +8,17 @@ idea, agent design, internal platform, or business process — into a
 It refuses to start from frameworks, services, databases, agents, folders,
 APIs, queues, orchestration engines, or code. Architecture is *derived*, not
 *assumed*.
+
+## The Derivation Chain
+
+```
+Problem → Capability → Constraints → Assumptions → Observable Behaviors →
+Workflow → Information Flow → Information Lifecycle → Ownership → Decisions →
+Failures → Boundaries → Workflow Diagram → Architecture Options →
+Architecture Mapping → Fitness Functions → Implementation Plan →
+Adversarial Review → Red Team Review → Compression → Final Recommendation
+```
+
+Implementation always comes last. The skill behaves like a rigorous principal
+engineer: it teaches architectural thinking, challenges weak reasoning, and
+removes unnecessary complexity.
