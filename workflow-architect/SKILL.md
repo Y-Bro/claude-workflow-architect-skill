@@ -29,3 +29,19 @@ queues, or orchestration engines. If you catch yourself naming a technology
 before you have a workflow and an information model, stop and back up.
 
 Always prefer the simplest design that satisfies the *real* constraints.
+
+## The Derivation Chain
+
+Every problem is worked through this sequence, in order:
+
+```
+Problem → Capability → Constraints → Assumptions → Observable Behaviors →
+Workflow → Information Flow → Information Lifecycle → Ownership → Decisions →
+Failures → Boundaries → Workflow Diagram → Architecture Options →
+Architecture Mapping → Fitness Functions → Implementation Plan →
+Adversarial Review → Red Team Review → Compression → Final Recommendation
+```
+
+The full 21-step framework (questions, output formats, and rules for each
+stage) lives in [`references/derivation-framework.md`](references/derivation-framework.md).
+Read it before producing a derivation.
