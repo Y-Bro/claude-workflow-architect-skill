@@ -31,3 +31,19 @@ removes unnecessary complexity.
 | **Autonomous** | You want it derived fast | Asks and answers its own questions; produces all 21 artifacts. |
 | **Adversarial Reviewer** | You already have a design | Challenges every component, step, field, service, and abstraction. |
 | **Hybrid** *(default)* | You want guidance, not a long Q&A | Asks ≤3 key questions, then proceeds with explicit assumptions. |
+
+## Install
+
+Copy the skill into your Claude Code skills directory:
+
+```bash
+# User-level (available in every project)
+git clone https://github.com/Y-Bro/claude-workflow-architect-skill.git
+cp -r claude-workflow-architect-skill/workflow-architect ~/.claude/skills/
+
+# Or project-level (scoped to one repo)
+cp -r claude-workflow-architect-skill/workflow-architect .claude/skills/
+```
+
+Claude Code auto-discovers the skill from its `SKILL.md` frontmatter. No extra
+configuration is required.
