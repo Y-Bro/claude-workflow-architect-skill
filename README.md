@@ -66,3 +66,20 @@ Review this design: <paste your proposed design>.    → Adversarial Reviewer
 
 If you say nothing about mode, it runs **Hybrid**: at most three clarifying
 questions, then a full derivation with explicit, labeled assumptions.
+
+## Repository Structure
+
+```
+claude-workflow-architect-skill/
+├── README.md
+├── LICENSE
+└── workflow-architect/
+    ├── SKILL.md                       # routing, 12 core rules, modes, confidence contract
+    └── references/
+        ├── derivation-framework.md    # the 21 stages, with formats and rules
+        ├── modes.md                   # behavior contracts for the 4 modes
+        └── agentic-checks.md          # extra checks + guardrails for agentic systems
+```
+
+`SKILL.md` stays lean and is always loaded; the `references/` files carry the
+heavy detail and are read on demand (progressive disclosure).
