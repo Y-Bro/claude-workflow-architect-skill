@@ -67,6 +67,9 @@ Review this design: <paste your proposed design>.    → Adversarial Reviewer
 If you say nothing about mode, it runs **Hybrid**: at most three clarifying
 questions, then a full derivation with explicit, labeled assumptions.
 
+See **[USAGE.md](USAGE.md)** for a full guide — triggering, mode selection, a
+sample session, and tips for getting the sharpest results.
+
 ## Repository Structure
 
 ```
