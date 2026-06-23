@@ -83,3 +83,18 @@ claude-workflow-architect-skill/
 
 `SKILL.md` stays lean and is always loaded; the `references/` files carry the
 heavy detail and are read on demand (progressive disclosure).
+
+## Design Principles
+
+- Capability before workflow; workflow before architecture; architecture before
+  implementation.
+- Information is only state when it must survive a transition.
+- Every component must be justified by a workflow or information need — or be
+  removed.
+- Prefer a loop over a graph, one agent over many, and rules over an LLM, until
+  a constraint or failure mode forces otherwise.
+- Every recommendation carries a confidence rating and a justification.
+
+## License
+
+[MIT](LICENSE) © Y-Bro
