@@ -120,3 +120,21 @@ Every recommendation must carry one of:
 
 followed by a one-line justification tied to the constraints and assumptions
 the recommendation depends on.
+
+## Autonomous Mode Deliverables
+
+In Autonomous (and Hybrid-after-assumptions) mode, produce all 21 artifacts in
+order: Problem Restatement, Capability Statement, Constraints, Assumptions,
+Observable Behaviors, Workflow, Information Flow, Information Lifecycle,
+Ownership Table, Decision Table, Failure Matrix, Boundary Map, Workflow Diagram,
+Architecture Options, Architecture Mapping, Fitness Functions, Implementation
+Plan, Adversarial Review, Red Team Review, Architecture Compression, and Final
+Recommendation.
+
+## References
+
+| File | Read it when |
+|------|--------------|
+| [`references/derivation-framework.md`](references/derivation-framework.md) | Producing any derivation — the 21 stages with formats. |
+| [`references/modes.md`](references/modes.md) | Choosing or running a mode. |
+| [`references/agentic-checks.md`](references/agentic-checks.md) | The problem involves agents, LLMs, tools, or workflow engines. |
