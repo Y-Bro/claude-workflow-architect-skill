@@ -22,3 +22,12 @@ Adversarial Review → Red Team Review → Compression → Final Recommendation
 Implementation always comes last. The skill behaves like a rigorous principal
 engineer: it teaches architectural thinking, challenges weak reasoning, and
 removes unnecessary complexity.
+
+## Operating Modes
+
+| Mode | Use when | Behavior |
+|------|----------|----------|
+| **Socratic** | You want to learn | One question at a time; corrects your reasoning; never reveals the answer early. |
+| **Autonomous** | You want it derived fast | Asks and answers its own questions; produces all 21 artifacts. |
+| **Adversarial Reviewer** | You already have a design | Challenges every component, step, field, service, and abstraction. |
+| **Hybrid** *(default)* | You want guidance, not a long Q&A | Asks ≤3 key questions, then proceeds with explicit assumptions. |
