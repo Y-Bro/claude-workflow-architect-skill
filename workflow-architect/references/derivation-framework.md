@@ -75,3 +75,91 @@ step, decision, output, audit trail, retry, or recovery process. If no later
 step needs it, remove it.
 
 Format: `Information → Created By → Needed By → Why It Must Survive`
+
+---
+
+## Step 8: Information Lifecycle
+
+**Q:** "What is the lifecycle of each important piece of information?"
+**Output:** an Information Lifecycle Table.
+
+For each item: who creates it, who reads it, who modifies it, how long it
+lives, whether it must be persisted, whether it can be reconstructed, whether
+it is sensitive, and whether it is part of audit history.
+
+---
+
+## Step 9: Ownership
+
+**Q:** "Who owns each piece of information and each responsibility?"
+**Output:** an Ownership Table.
+
+**Rules:** prefer one clear owner; flag shared ownership, unclear ownership, and
+responsibilities placed in the wrong component.
+
+Format: `Responsibility / Information → Owner → Consumers → Review Notes`
+
+---
+
+## Step 10: Decision Points
+
+**Q:** "Where does one input lead to multiple possible paths?"
+**Output:** a Decision Table.
+
+For each decision: the decision point, controlling information, possible
+outcomes, destination path, and whether it is deterministic, model-driven,
+rule-driven, or human-driven.
+
+**Rules:** decisions inspect information; they do not secretly perform work. Do
+not mix decision logic with execution without a strong reason.
+
+---
+
+## Step 11: Failure Analysis
+
+**Q:** "Where can failure occur and why?"
+**Output:** a Failure Matrix, grouped into four classes.
+
+- **Validation failures** — request can't be understood (missing field/operand,
+  invalid format, unsupported operation).
+- **Execution failures** — valid request, execution fails (divide by zero, tool
+  failure, API timeout, permission failure).
+- **System failures** — infrastructure (DB/queue unavailable, crash, partition).
+- **Model failures** — LLM/agent-specific (hallucinated tool name, invalid
+  structured output, infinite loop, unsafe response, unstable classification).
+
+For each failure: `Failure → Stage → Cause → Handling Strategy → Retryable? →
+User-Facing Response → Debug/Audit Data`.
+
+---
+
+## Step 12: Boundary Analysis
+
+**Q:** "What is inside this system and what is outside it?"
+**Output:** a Boundary Map.
+
+**Rules:** identify external systems, responsibilities the system should not own,
+integrations, trust boundaries, and security boundaries.
+
+---
+
+## Step 13: Workflow Diagram
+
+**Q:** "What is the complete workflow?"
+**Output:** a readable text-based diagram showing start/end, the common path,
+branches, failure paths, and convergence points.
+
+```
+START
+ ↓
+Receive Request
+ ↓
+Classify Request
+ ├─ Path A
+ ├─ Path B
+ └─ Path C
+ ↓
+Build Response
+ ↓
+END
+```
