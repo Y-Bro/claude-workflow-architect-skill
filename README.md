@@ -47,3 +47,22 @@ cp -r claude-workflow-architect-skill/workflow-architect .claude/skills/
 
 Claude Code auto-discovers the skill from its `SKILL.md` frontmatter. No extra
 configuration is required.
+
+## Usage
+
+Just describe what you want to build and the skill activates automatically:
+
+```
+Design an architecture for a service that notifies users when markets resolve.
+```
+
+Steer the mode explicitly when you want a specific style:
+
+```
+Teach me how to architect a rate limiter.          → Socratic
+Just give me the architecture for an image pipeline. → Autonomous
+Review this design: <paste your proposed design>.    → Adversarial Reviewer
+```
+
+If you say nothing about mode, it runs **Hybrid**: at most three clarifying
+questions, then a full derivation with explicit, labeled assumptions.
